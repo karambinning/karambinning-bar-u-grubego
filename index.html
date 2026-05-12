@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar U Grubego — Polish kitchen on King Street, Luton</title>
+<meta name="description" content="A Polish kitchen and bar at 21 King Street, Luton. Hearty plates, late-night drinks, and a welcome that has not changed since the renovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,800;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A100C;
+    --walnut: #2E1F1B;
+    --oat: #E8D5B7;
+    --paper: #F4EDD8;
+    --paper-soft: #EFE3CB;
+    --rust: #8B3A1F;
+    --rust-soft: #B85A36;
+    --rule: rgba(46, 31, 27, 0.18);
+    --display: "Fraunces", "Hoefler Text", Georgia, serif;
+    --body: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --measure: 64ch;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--walnut);
+    font-family: var(--body);
+    font-size: clamp(1rem, 0.7rem + 0.6vw, 1.15rem);
+    line-height: 1.55;
+    font-feature-settings: "ss01", "onum";
+    text-wrap: pretty;
+    hyphens: auto;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.12 0 0 0 0 0.10 0 0 0 0.10 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    z-index: 1;
+  }
+  main, header, footer { position: relative; z-index: 2; }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 { font-weight: 800; }
+  p { margin: 0 0 1em; max-width: var(--measure); }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- NAV ---------- */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1rem var(--gutter);
+    background: rgba(244, 237, 216, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+  }
+  .topnav__brand { font-weight: 800; letter-spacing: 0.04em; }
+  .topnav__brand em { font-style: italic; font-weight: 500; color: var(--rust); }
+  .topnav__links {
+    display: flex; gap: clamp(0.9rem, 2.5vw, 2rem);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .topnav__links a { position: relative; padding-bottom: 2px; }
+  .topnav__links a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: 0;
+    height: 1px; background: var(--rust);
+    transition: right 0.3s ease;
+  }
+  .topnav__links a:hover::after { right: 0; }
+  @media (max-width: 720px) { .topnav__links { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 880px) {
+    .hero { grid-template-columns: 1.4fr 1fr; align-items: end; gap: clamp(2rem, 5vw, 5rem); }
+  }
+  .hero__eyebrow {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.5vw + 0.5rem, 1.6rem);
+    color: var(--rust);
+    margin-bottom: 1.2rem;
+  }
+  .hero__title {
+    font-size: clamp(3.4rem, 11vw + 0.5rem, 11rem);
+    line-height: 0.88;
+    margin-bottom: 1.2rem;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero__title .amp { color: var(--rust); font-style: italic; font-weight: 500; }
+  .hero__sub {
+    font-family: var(--display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.15rem, 1.4vw + 0.5rem, 1.7rem);
+    color: var(--walnut);
+    max-width: 30ch;
+    margin-top: 0.4rem;
+  }
+  .hero__meta {
+    display: grid;
+    gap: 1.4rem;
+    align-content: end;
+    border-left: 1px solid var(--rule);
+    padding-left: clamp(1rem, 2vw, 2rem);
+  }
+  @media (max-width: 879px) {
+    .hero__meta { border-left: 0; border-top: 1px solid var(--rule); padding: 1.6rem 0 0; }
+  }
+  .hero__meta dt {
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    color: var(--rust);
+    margin-bottom: 0.15rem;
+  }
+  .hero__meta dd {
+    margin: 0 0 0.5rem;
+    font-family: var(--display);
+    font-size: clamp(1.1rem, 1.2vw + 0.5rem, 1.5rem);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .hero__meta dd a { border-bottom: 1px solid var(--rule); transition: border-color 0.25s; }
+  .hero__meta dd a:hover { border-color: var(--rust); }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee {
+    overflow: hidden;
+    background: var(--walnut);
+    color: var(--oat);
+    border-block: 1px solid var(--walnut);
+    --speed: 38s;
+  }
+  .marquee__track {
+    display: inline-flex;
+    gap: 3.5rem;
+    white-space: nowrap;
+    padding: 1.1rem 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.5vw + 0.4rem, 2.4rem);
+    animation: scroll var(--speed) linear infinite;
+  }
+  .marquee__track span:nth-child(even) { color: var(--rust-soft); }
+  .marquee__dot { color: var(--rust-soft); font-style: normal; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+  /* ---------- SECTIONS ---------- */
+  section {
+    padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+    border-bottom: 1px solid var(--rule);
+  }
+  .section__lead {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 880px) {
+    .section__lead { grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 5rem); }
+  }
+  .section__num {
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    color: var(--rust);
+  }
+  .section__heading {
+    font-size: clamp(2rem, 4.5vw + 0.5rem, 4.8rem);
+    line-height: 0.95;
+    margin-top: 0.2rem;
+  }
+  .section__heading em { font-style: italic; font-weight: 300; color: var(--rust); }
+
+  /* ---------- ABOUT ---------- */
+  .about__copy {
+    font-size: clamp(1.05rem, 0.5vw + 0.9rem, 1.3rem);
+    line-height: 1.6;
+    max-width: 56ch;
+  }
+  .about__copy p:first-of-type::first-letter {
+    font-family: var(--display);
+    font-weight: 800;
+    float: left;
+    font-size: 4.4em;
+    line-height: 0.82;
+    padding: 0.1em 0.15em 0 0;
+    color: var(--rust);
+  }
+  .about__copy p { animation: rise both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+
+  /* ---------- MENU ---------- */
+  .menu {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  @media (min-width: 720px) {
+    .menu { grid-template-columns: 1fr 1fr; }
+  }
+  .menu__group h3 {
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 1vw + 1rem, 1.9rem);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--rust);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .menu__group ul { list-style: none; margin: 0; padding: 0; }
+  .menu__group li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.05rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .menu__group li:last-child { border-bottom: 0; }
+  .menu__group li b {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .menu__group li span {
+    color: var(--walnut);
+    opacity: 0.78;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+  .menu__note {
+    margin-top: 2.5rem;
+    font-style: italic;
+    color: var(--walnut);
+    opacity: 0.78;
+    max-width: 52ch;
+  }
+
+  @supports (animation-timeline: view()) {
+    .menu__group li { animation: rise both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.2rem); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu__group li, .about__copy p { animation: none !important; opacity: 1; transform: none; }
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery {
+    background: var(--paper-soft);
+  }
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .gallery__frame {
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--rule);
+    background:
+      repeating-linear-gradient(45deg, transparent 0 8px, rgba(46,31,27,0.04) 8px 9px),
+      var(--oat);
+    display: grid;
+    place-items: center;
+    color: var(--walnut);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.75;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .gallery__frame:nth-child(3n) { aspect-ratio: 4 / 6; }
+  .gallery__frame:nth-child(5n) { aspect-ratio: 1 / 1; }
+  .gallery__frame:hover { opacity: 1; transform: translateY(-2px); }
+
+  /* ---------- CONTACT ---------- */
+  .contact {
+    background: var(--walnut);
+    color: var(--oat);
+    border-color: var(--ink);
+  }
+  .contact h2, .contact h3 { color: var(--paper); }
+  .contact .section__num { color: var(--rust-soft); }
+  .contact__heading em { color: var(--rust-soft); }
+  .contact__grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  @media (min-width: 880px) {
+    .contact__grid { grid-template-columns: 1fr 1.2fr; align-items: start; gap: clamp(2rem, 4vw, 4rem); }
+  }
+  .contact__block dt {
+    font-family: var(--display);
+    font-variant: small-caps;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    color: var(--rust-soft);
+    margin-top: 1.4rem;
+  }
+  .contact__block dt:first-child { margin-top: 0; }
+  .contact__block dd {
+    margin: 0.2rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 1.2vw + 0.5rem, 1.6rem);
+    line-height: 1.3;
+    color: var(--paper);
+  }
+  .contact__block dd a { border-bottom: 1px solid rgba(232,213,183,0.25); }
+  .contact__block dd a:hover { border-bottom-color: var(--rust-soft); }
+  .map {
+    border: 1px solid rgba(232,213,183,0.18);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    filter: sepia(0.25) saturate(0.85);
+    background: var(--ink);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter);
+    text-align: center;
+    background: var(--ink);
+    color: var(--oat);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  footer em { color: var(--rust-soft); font-style: normal; font-variant: small-caps; letter-spacing: 0.1em; }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Primary">
+  <a href="#top" class="topnav__brand">Bar <em>U&nbsp;Grubego</em></a>
+  <ul class="topnav__links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#kitchen">Kitchen</a></li>
+    <li><a href="#gallery">Room</a></li>
+    <li><a href="#contact">Find&nbsp;us</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div>
+      <p class="hero__eyebrow">Smacznego &mdash; a Polish welcome</p>
+      <h1 class="hero__title">Bar <span class="amp">u&nbsp;</span>Grubego</h1>
+      <p class="hero__sub">A Polish kitchen and bar in the middle of Luton. Hearty plates, slow evenings, and the kind of welcome you only find at someone&rsquo;s table.</p>
+    </div>
+    <dl class="hero__meta">
+      <div>
+        <dt>Find us</dt>
+        <dd>21 King Street<br>Luton &middot; LU1&nbsp;2DW</dd>
+      </div>
+      <div>
+        <dt>Book a table</dt>
+        <dd><a href="tel:+447807545864">07807 545864</a></dd>
+      </div>
+      <div>
+        <dt>Hours</dt>
+        <dd>Open Tuesday&ndash;Sunday<br><span style="font-size:0.85em;font-style:italic;opacity:.75">Call to confirm today&rsquo;s</span></dd>
+      </div>
+    </dl>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Smacznego</span><span class="marquee__dot">&bull;</span>
+      <span>Witamy</span><span class="marquee__dot">&bull;</span>
+      <span>Na zdrowie</span><span class="marquee__dot">&bull;</span>
+      <span>Z mi&#322;o&#347;ci&#261;</span><span class="marquee__dot">&bull;</span>
+      <span>Otwarte</span><span class="marquee__dot">&bull;</span>
+      <span>Smacznego</span><span class="marquee__dot">&bull;</span>
+      <span>Witamy</span><span class="marquee__dot">&bull;</span>
+      <span>Na zdrowie</span><span class="marquee__dot">&bull;</span>
+      <span>Z mi&#322;o&#347;ci&#261;</span><span class="marquee__dot">&bull;</span>
+      <span>Otwarte</span><span class="marquee__dot">&bull;</span>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="section__lead">
+      <div>
+        <p class="section__num">01 &mdash; About</p>
+        <h2 class="section__heading">A table for <em>everyone</em></h2>
+      </div>
+      <div class="about__copy">
+        <p>Bar U Grubego sits behind a quiet shopfront on King Street, a few minutes from the town hall. Inside, the room has been recently re&#8209;worked &mdash; warm wood, a proper bar, a kitchen that does not cut corners. The name, loosely, means &ldquo;at the Fat Man&rsquo;s&rdquo;; the portions agree.</p>
+        <p>What we do is Polish home cooking, served honestly. Soups that have been on the stove since the morning. Schnitzels pounded thin and fried in butter. Gołąbki and pierogi that taste like somebody&rsquo;s grandmother is in the back. And, because it is a bar as well as a kitchen, a drinks list that knows what to pour with a plate of golonka.</p>
+        <p>You will hear Polish behind the counter and English in front of it. Both work. Bring an appetite and a little time &mdash; this is not a place to be rushed through.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen" class="kitchen">
+    <div class="section__lead">
+      <div>
+        <p class="section__num">02 &mdash; Kitchen &amp; Bar</p>
+        <h2 class="section__heading">What we <em>cook</em>, what we <em>pour</em></h2>
+      </div>
+      <p class="about__copy">A short, handwritten menu in Polish, translated when you ask. It changes a little with the week and the weather. The list below is a guide to what you can expect to find &mdash; not a fixed card. Prices are kind; ask the bar.</p>
+    </div>
+
+    <div class="menu">
+      <div class="menu__group">
+        <h3>Zupy &mdash; from the soup pot</h3>
+        <ul>
+          <li><b>&#379;urek</b><span>Sour rye soup with sausage and a halved egg</span></li>
+          <li><b>Ros&oacute;&#322;</b><span>Slow chicken broth with hand&#8209;cut noodles</span></li>
+          <li><b>Barszcz czerwony</b><span>Clear beetroot broth, served the proper way</span></li>
+          <li><b>Kapu&#347;niak</b><span>Sauerkraut soup with smoked pork</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group">
+        <h3>Z kuchni &mdash; from the stove</h3>
+        <ul>
+          <li><b>Kotlet schabowy</b><span>Pork schnitzel, breadcrumb&#8209;crisp, with mash and cabbage</span></li>
+          <li><b>Go&#322;&#261;bki</b><span>Cabbage parcels of pork and rice in a tomato gravy</span></li>
+          <li><b>Pierogi ruskie</b><span>Hand&#8209;pinched dumplings, potato and twar&oacute;g, browned in butter</span></li>
+          <li><b>Golonka</b><span>Slow pork knuckle, mustard, horseradish, dark rye bread</span></li>
+          <li><b>Bigos</b><span>The hunter&rsquo;s stew &mdash; sauerkraut, sausage, mushroom, plum</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group">
+        <h3>Sa&#322;atki i dodatki</h3>
+        <ul>
+          <li><b>Mizeria</b><span>Cucumber, sour cream, dill</span></li>
+          <li><b>Surowka z kapusty</b><span>Fresh cabbage slaw with apple and carrot</span></li>
+          <li><b>Buraczki</b><span>Slow&#8209;braised beetroot, finished with butter</span></li>
+          <li><b>Ziemniaki</b><span>Boiled new potatoes, dill, salt</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group">
+        <h3>Bar &mdash; what we pour</h3>
+        <ul>
+          <li><b>&#379;ywiec, Tyskie, Lech</b><span>Polish lagers on tap and in bottle</span></li>
+          <li><b>Wyborowa &middot; &#379;ubr&oacute;wka</b><span>Vodka &mdash; clean, cold, the proper way</span></li>
+          <li><b>Kompot</b><span>Fruit cordial, made in the kitchen</span></li>
+          <li><b>Herbata z cytryn&#261;</b><span>Strong black tea with lemon</span></li>
+          <li><b>Kawa</b><span>Coffee, with or without something on the side</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="menu__note">Menu changes weekly and is written by hand in the room. Vegetarian plates available &mdash; ask at the bar. Takeaway and bookings welcome by phone.</p>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="section__lead">
+      <div>
+        <p class="section__num">03 &mdash; The room</p>
+        <h2 class="section__heading">Photographs <em>to follow</em></h2>
+      </div>
+      <p class="about__copy">A proper set of pictures of the room, the bar, and the plates is on its way &mdash; we&rsquo;d rather wait and show it honestly than reach for stock photography. Until then, the frames sit ready.</p>
+    </div>
+    <div class="gallery__grid" aria-hidden="true">
+      <div class="gallery__frame">the bar</div>
+      <div class="gallery__frame">a plate of pierogi</div>
+      <div class="gallery__frame">King Street, evening</div>
+      <div class="gallery__frame">the window seat</div>
+      <div class="gallery__frame">&#380;urek, served</div>
+      <div class="gallery__frame">a quiet table</div>
+      <div class="gallery__frame">vodka, cold</div>
+      <div class="gallery__frame">soup pot</div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section__lead">
+      <div>
+        <p class="section__num">04 &mdash; Find us</p>
+        <h2 class="section__heading contact__heading">Pop in, or <em>ring ahead</em></h2>
+      </div>
+      <p class="about__copy" style="color:var(--oat);opacity:.92">King Street is a short walk from Luton town centre and the station. There&rsquo;s parking on the street and in the multi&#8209;storey behind. If the room is full &mdash; and on Friday and Saturday evenings it often is &mdash; call first and we&rsquo;ll save you a seat.</p>
+    </div>
+
+    <div class="contact__grid">
+      <dl class="contact__block">
+        <dt>Address</dt>
+        <dd>21 King Street<br>Luton &middot; Bedfordshire<br>LU1&nbsp;2DW</dd>
+        <dt>Telephone</dt>
+        <dd><a href="tel:+447807545864">07807 545864</a></dd>
+        <dt>Hours</dt>
+        <dd>Open Tuesday&nbsp;&ndash;&nbsp;Sunday<br><span style="font-size:0.85em;font-style:italic;opacity:.75">Late Friday &amp; Saturday. Call to confirm today&rsquo;s.</span></dd>
+        <dt>Bookings</dt>
+        <dd>By phone. Walk&#8209;ins welcome when the room allows.</dd>
+      </dl>
+      <iframe
+        class="map"
+        title="Map to 21 King Street, Luton LU1 2DW"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=21+King+Street+Luton+LU1+2DW&output=embed"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Bar U Grubego &middot; 21 King Street, Luton LU1&nbsp;2DW<br>
+  <em>Smacznego.</em></p>
+</footer>
+
+</body>
+</html>
